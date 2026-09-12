@@ -3,9 +3,14 @@ class MapTracker {
 	#menu = null;
 
 	#icons = new Map();
+	#spoiler = null;
+	#data = null;
+	#config = null;
+	#settings = null;
 
-	constructor(el, zoomer) {
+	constructor(el, zoomer, settings) {
 		this.#el = el;
+		this.#settings = settings;
 		this.#menu = new Menu(
 			$(el).find('.menu-container')[0],
 			(icon, x, y) => this.addIcon(icon, x, y),
@@ -21,6 +26,8 @@ class MapTracker {
 			const icon = e.target.closest('.icon');
 			this.removeIcon(icon);
 		});
+
+		$('#load-button').on('click', () => this.onOkDude());
 	}
 
 	addIcon(icon, x, y, adjust = true) {
@@ -95,11 +102,37 @@ class MapTracker {
 		return JSON.parse(JSON.stringify(output));
 	}
 
-	load(data) {
+	onOkDude() {
+		const settings = this.#settings.getSettings();
+		this.#spoiler = settings.spoiler;
+		this.load(this.#data, this.#config);
+	}
+
+	load(data, config) {
+		this.#data = data;
+		this.#config = config;
 		this.unload();
-		for (const [key, x, y] of data) {
-			const icon = $(this.#el).find(`.menu-container .icon[data-key='${key}']`)[0];
-			this.addIcon(icon, x, y, false);
+		for (const [key, x, y, entrance] of data) {
+			if (!entrance || !this.#spoiler && !entrance.some(e => e.indexOf('Prize') >= 0)) {
+				const icon = $(this.#el).find(`.menu-container .icon[data-key='${key}']`)[0];
+				this.addIcon(icon, x, y, false);
+			} else if (this.#spoiler) {
+				let iconKey;
+				if (entrance.some(e => e.indexOf('Prize') >= 0)) {
+					iconKey = this.#spoiler.prizeMap[entrance[0]];
+				} else {
+					for (const name of entrance) {
+						if (this.#spoiler.entranceMap[name]) {
+							iconKey = config.entranceMap[this.#spoiler.entranceMap[name]];
+						}
+					}
+				}
+
+				if (iconKey) {
+					const icon = $(this.#el).find(`.menu-container .icon[data-key='${iconKey}']`)[0];
+					this.addIcon(icon, x, y, false);
+				}
+			}
 		}
 	}
 }

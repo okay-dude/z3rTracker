@@ -62,6 +62,9 @@
 			<div class="input-wrapper">
 				<input type="text" value="8080" id="auto-tracking-port" /> Auto-Tracking Port
 			</div>
+			<div class="input-wrapper">
+				<textarea id="spoiler"></textarea>
+			</div>
 			<div class="button-container">
 				<button id="load-button">OK Dude</button>
 			</div>
@@ -183,36 +186,42 @@
 			
 			<div class="menu-container">
 				<div class="location-menu">
-					<div class="icon" data-key="hy-up" data-connector="true">
+					<div class="icon" data-key="hy-up" data-connector="true" title="Hyrule Main Entrance">
 						<div class="icon-text hy-color up">
 							Hy
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon" data-key="hy-left" data-connector="true">
+					<div class="icon" data-key="hy-left" data-connector="true" title="Hyrule Left">
 						<div class="icon-text hy-color left">
 							Hy
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon" data-key="hy-right" data-connector="true">
+					<div class="icon" data-key="hy-right" data-connector="true" title="Hyrule Right">
 						<div class="icon-text hy-color right">
 							Hy
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="paradox-up" data-connector="true">
+					<div class="icon new-icons-only" data-key="paradox-up" data-connector="true" title="Paradox Top (Mini Moldorms)">
 						<div class="icon-image paradox up">
 							<div class="icon-arrow">^</div>
 						</div>
+						<div class="wide-icon-item icon-count">
+							7
+						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="paradox-mid" data-connector="true">
+					<div class="icon new-icons-only" data-key="paradox-mid" data-connector="true" title="Paradox Middle">
 						<div class="icon-image paradox mid">
 							<div class="icon-arrow">^</div>
 							<div class="icon-arrow">^</div>
 						</div>
+						<div class="wide-icon-item icon-count">
+							7
+						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="paradox-down" data-connector="true">
+					<div class="icon new-icons-only" data-key="paradox-down" data-connector="true" title="Paradox Push Block Entrance">
 						<div class="icon-image paradox down">
 							<div class="icon-arrow">^</div>
 						</div>
@@ -226,40 +235,43 @@
 					<div class="icon empty og-sephs-only">
 						<div class="icon-text"></div>
 					</div>
-					<div class="icon" data-key="ag">
+					<div class="icon" data-key="ag" title="Aga Climb Entrance">
 						<div class="icon-text ag-color">Ag</div>
 					</div>
-					<div class="icon" data-key="saha">
+					<div class="icon" data-key="saha" title="Sahasaharalaha">
 						<div class="icon-text saha-color">Srsh</div>
+						<div class="wide-text-item icon-count">
+							3
+						</div>
 					</div>
 					<div class="icon" data-key="bk" data-amount="unlimited">
 						<div class="icon-image bigkey"></div>
 					</div>
-					<div class="icon" data-key="e">
+					<div class="icon" data-key="e" title="Eastern">
 						<div class="icon-text e-color">E</div>
 					</div>
-					<div class="icon" data-key="h">
+					<div class="icon" data-key="h" title="Hera">
 						<div class="icon-text h-color">H</div>
 					</div>
-					<div class="icon" data-key="d-down">
+					<div class="icon" data-key="d-down" title="Desert Boss">
 						<div class="icon-text d-color down">
 							D
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon" data-key="d-left" data-connector="true">
+					<div class="icon" data-key="d-left" data-connector="true" title="Desert Left">
 						<div class="icon-text d-color left">
 							D
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon" data-key="d-right" data-connector="true">
+					<div class="icon" data-key="d-right" data-connector="true" title="Desert Right">
 						<div class="icon-text d-color right">
 							D
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon" data-key="d-up" data-connector="true">
+					<div class="icon" data-key="d-up" data-connector="true" title="Desert Main Entrance">
 						<div class="icon-text d-color up">
 							D
 							<div class="icon-arrow">^</div>
@@ -268,8 +280,12 @@
 					<div class="icon" data-key="gt">
 						<div class="icon-text gt-color">GT</div>
 					</div>
-					<div class="icon" data-key="kid">
-						<div class="icon-image kid"></div>
+					<div class="icon" data-key="kid" title="Sick Kid">
+						<div class="icon-image kid">
+							<div class="icon-count">
+								1
+							</div>
+						</div>
 					</div>
 					<div class="icon" data-key="sk" data-amount="unlimited">
 						<div class="icon-image smallkey"></div>
@@ -292,40 +308,40 @@
 					<div class="icon" data-key="mm">
 						<div class="icon-text mm-color">MM</div>
 					</div>
-					<div class="icon" data-key="gn">
+					<div class="icon" data-key="gn" title="Ganon Dropdown">
 						<div class="icon-text gn-color">Gn</div>
 					</div>
-					<div class="icon" data-key="smt">
+					<div class="icon" data-key="smt" title="Blacksmith">
 						<div class="icon-text smt-color">Smt</div>
 					</div>
 					<div class="icon" data-key="small-chest" data-amount="unlimited">
 						<div class="icon-image small-chest"></div>
 					</div>
-					<div class="icon" data-key="tr-down" data-connector="true">
+					<div class="icon" data-key="tr-down" data-connector="true" title="Lazer Bridge">
 						<div class="icon-text tr-color down">
 							TR
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon" data-key="tr-left" data-connector="true">
+					<div class="icon" data-key="tr-left" data-connector="true" title="TR Left">
 						<div class="icon-text tr-color left">
 							TR
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon" data-key="tr-right" data-connector="true">
+					<div class="icon" data-key="tr-right" data-connector="true" title="TR Right">
 						<div class="icon-text tr-color right">
 							TR
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon" data-key="tr-up" data-connector="true">
+					<div class="icon" data-key="tr-up" data-connector="true" title="TR Main Entrance">
 						<div class="icon-text tr-color up">
 							TR
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="mimic">
+					<div class="icon new-icons-only" data-key="mimic" title="Mimic Cave">
 						<div class="icon-image mimic"></div>
 					</div>
 					<div class="icon og-sephs-only" data-key="hookshot">
@@ -334,16 +350,16 @@
 					<div class="icon og-sephs-only" data-key="og-potion">
 						<div class="icon-text psh-color">P.Sh</div>
 					</div>
-					<div class="icon new-icons-only" data-key="potion">
+					<div class="icon new-icons-only" data-key="potion" title="Potion Shop">
 						<div class="icon-image potion"></div>
 					</div>
 					<div class="icon og-sephs-only" data-key="og-redbomb">
 						<div class="icon-text bsh-color">B.Sh</div>
 					</div>
-					<div class="icon new-icons-only" data-key="redbomb">
+					<div class="icon new-icons-only" data-key="redbomb" title="Red Bomb Shop">
 						<div class="icon-image red-bomb"></div>
 					</div>
-					<div class="icon" data-key="lib">
+					<div class="icon" data-key="lib" title="Library">
 						<div class="icon-text lib-color">Lib</div>
 					</div>
 					<div class="icon og-sephs-only" data-key="important2" data-amount="unlimited">
@@ -357,7 +373,7 @@
 					<div class="icon" data-key="lamp" data-amount="unlimited">
 						<div class="icon-image lamp"></div>
 					</div>
-					<div class="icon" data-key="hamglove">
+					<div class="icon" data-key="hamglove" title="Spike Cave">
 						<div class="icon-image hamglove"></div>
 					</div>
 					<div class="icon" data-key="hammer" data-amount="unlimited">
@@ -366,15 +382,15 @@
 					<div class="icon og-sephs-only" data-key="cape">
 						<div class="icon-image cape"></div>
 					</div>
-					<div class="icon" data-key="bat">
+					<div class="icon" data-key="bat" title="Magic Bat">
 						<div class="icon-image powder"></div>
 					</div>
-					<div class="icon new-icons-only" data-key="hs-up" data-connector="true">
+					<div class="icon new-icons-only" data-key="hs-up" data-connector="true" title="Hookshot Cave (Floating Island)">
 						<div class="icon-image hookshot up">
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="hs-down" data-connector="true">
+					<div class="icon new-icons-only" data-key="hs-down" data-connector="true" title="Hookshot Cave Main Entrance">
 						<div class="icon-image hookshot down">
 							<div class="icon-arrow">^</div>
 						</div>
@@ -396,42 +412,42 @@
 							!!!
 						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="rescue-up" data-connector="true">
+					<div class="icon new-icons-only" data-key="rescue-up" data-connector="true" title="Old Man Rescue End">
 						<div class="icon-image rescue up">
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="rescue-down" data-connector="true">
+					<div class="icon new-icons-only" data-key="rescue-down" data-connector="true" title="Old Man Rescue Start">
 						<div class="icon-image rescue down">
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="old-man-up" data-connector="true">
+					<div class="icon new-icons-only" data-key="old-man-up" data-connector="true" title="Old Man Back Exit">
 						<div class="icon-image old-man up">
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="old-man-down" data-connector="true">
+					<div class="icon new-icons-only" data-key="old-man-down" data-connector="true" title="Old Man S+Q Point">
 						<div class="icon-image old-man down">
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="woman-right" data-connector="true">
+					<div class="icon new-icons-only" data-key="woman-right" data-connector="true" title="Maze Race Right">
 						<div class="icon-image woman right">
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="woman-left" data-connector="true">
+					<div class="icon new-icons-only" data-key="woman-left" data-connector="true" title="Maze Race Left">
 						<div class="icon-image woman left">
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="brothers-right" data-connector="true">
+					<div class="icon new-icons-only" data-key="brothers-right" data-connector="true" title="Brothers Right">
 						<div class="icon-image brother right">
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="brothers-left" data-connector="true">
+					<div class="icon new-icons-only" data-key="brothers-left" data-connector="true" title="Brothers Left">
 						<div class="icon-image brother left">
 							<div class="icon-arrow">^</div>
 						</div>
@@ -439,100 +455,227 @@
 					<div class="icon new-icons-only" data-key="boots2" data-amount="unlimited">
 						<div class="icon-image boots"></div>
 					</div>
-					<div class="icon new-icons-only" data-key="fa-down" data-connector="true">
+					<div class="icon new-icons-only" data-key="fa-down" data-connector="true" title="Fairy Ascent Cave">
 						<div class="icon-text fa-color down">
 							FA
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="fa-up" data-connector="true">
+					<div class="icon new-icons-only" data-key="fa-up" data-connector="true" title="Fairy Ascent Cave">
 						<div class="icon-text fa-color up">
 							FA
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="dd-left" data-connector="true">
+					<div class="icon new-icons-only" data-key="dd-left" data-connector="true" title="Death Mountain Decent">
 						<div class="icon-text dd-color left">
 							DD
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="dd-right" data-connector="true">
+					<div class="icon new-icons-only" data-key="dd-right" data-connector="true" title="Death Mountain Decent">
 						<div class="icon-text dd-color right">
 							DD
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="bumper-up" data-connector="true">
+					<div class="icon new-icons-only" data-key="bumper-up" data-connector="true" title="Bumper Cave">
 						<div class="icon-image bumper up">
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="bumper-down" data-connector="true">
+					<div class="icon new-icons-only" data-key="bumper-down" data-connector="true" title="Bumper Cave">
 						<div class="icon-image bumper down">
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="spectacle-up" data-connector="true">
+					<div class="icon new-icons-only" data-key="spectacle-up" data-connector="true" title="Spectacle Rock Cave Top">
 						<div class="icon-text sr-color up">
 							SR
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="spectacle-mid" data-connector="true">
+					<div class="icon new-icons-only" data-key="spectacle-mid" data-connector="true" title="Spectacle Rock Cave Middle (Exit Only)">
 						<div class="icon-text sr-color mid">
 							SR
 							<div class="icon-arrow">^</div>
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="spectacle-down" data-connector="true">
+					<div class="icon new-icons-only" data-key="spectacle-down" data-connector="true" title="Spectacle Rock Cave Bottom (Logical Item Access)">
 						<div class="icon-text sr-color down">
 							SR
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="sb-right" data-connector="true">
-						<div class="icon-image bunny right">
+					<div class="icon new-icons-only" data-key="sb-up" data-connector="true" title="Super Bunny Top">
+						<div class="icon-image bunny up">
 							<div class="icon-arrow">^</div>
 						</div>
-					</div>
-					<div class="icon new-icons-only" data-key="sb-left" data-connector="true">
-						<div class="icon-image bunny left">
-							<div class="icon-arrow">^</div>
+						<div class="wide-icon-item icon-count">
+							2
 						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="spiral-up" data-connector="true">
+					<div class="icon new-icons-only" data-key="sb-down" data-connector="true" title="Super Bunny Bot">
+						<div class="icon-image bunny down">
+							<div class="icon-arrow">^</div>
+						</div>
+						<div class="wide-icon-item icon-count">
+							2
+						</div>
+					</div>
+					<div class="icon new-icons-only" data-key="spiral-up" data-connector="true" title="Spiral Cave Top">
 						<div class="icon-image spiral up">
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon new-icons-only" data-key="spiral-down" data-connector="true">
+					<div class="icon new-icons-only" data-key="spiral-down" data-connector="true" title="Spiral Cave Bot">
 						<div class="icon-image spiral down">
 							<div class="icon-arrow">^</div>
 						</div>
 					</div>
-					<div class="icon" data-key="1" data-amount="unlimited">
+					<div class="icon new-icons-only" data-key="moldorm" title="Mini Moldorm Cave">
+						<div class="icon-image moldorm">
+							<div class="icon-count">
+								5
+							</div>
+						</div>
+					</div>
+					<div class="icon new-icons-only" data-key="hype" title="Hype Cave">
+						<div class="icon-image hype">
+							<div class="wide-icon-item icon-count">
+								5
+							</div>
+						</div>
+					</div>
+					<div class="icon new-icons-only" data-key="blind" title="Blind's Hut">
+						<div class="icon-image blind">
+							<div class="icon-count">
+								5
+							</div>
+						</div>
+					</div>
+					<div class="icon new-icons-only" data-key="floodgate" title="Dam">
+						<div class="icon-image floodgate">
+							<div class="icon-count">
+								1
+							</div>
+						</div>
+					</div>
+					<div class="icon new-icons-only" data-key="sanc" title="Sanctuary">
+						<div class="icon-image sanc">
+							<div class="icon-count">
+								3
+							</div>
+						</div>
+					</div>
+					<div class="icon" data-key="chest1" data-amount="unlimited">
+						<div class="icon-image chest1">
+							<div class="icon-count">1</div>
+						</div>
+					</div>
+					<div class="icon" data-key="chest2" data-amount="unlimited">
+						<div class="icon-image chest2">
+							<div class="icon-count">2</div>
+						</div>
+					</div>
+					<div class="icon" data-key="chest5" data-amount="unlimited">
+						<div class="icon-image chest5">
+							<div class="icon-count">5</div>
+						</div>
+					</div>
+					<div class="icon no-menu" data-key="skullpot">
+						<div class="icon-image skullpot"></div>
+					</div>
+					<div class="icon no-menu" data-key="bumper">
+						<div class="icon-image bumper"></div>
+					</div>
+					<div class="icon no-menu" data-key="beetle">
+						<div class="icon-image beetle"></div>
+					</div>
+					<div class="icon no-menu" data-key="upgrade" title="Upgrade Fairy">
+						<div class="icon-image upgrade"></div>
+					</div>
+					<div class="icon" data-key="redcrystal" data-amount="unlimited">
+						<div class="icon-image redcrystal"></div>
+					</div>
+					<div class="icon" data-key="bluecrystal" data-amount="unlimited">
+						<div class="icon-image bluecrystal"></div>
+					</div>
+					<div class="icon" data-key="crappendant" data-amount="unlimited">
+						<div class="icon-image crappendant"></div>
+					</div>
+					<div class="icon" data-key="greenpendant">
+						<div class="icon-image greenpendant"></div>
+					</div>
+					<div class="icon no-menu" data-key="shitwoods">
+						<div class="icon-text shitwoods-color">
+							X
+						</div>
+					</div>
+					<div class="icon no-menu" data-key="sw-left">
+						<div class="icon-text sw-color left">
+							SW
+							<div class="icon-arrow">^</div>
+						</div>
+					</div>
+					<div class="icon no-menu" data-key="sw-right">
+						<div class="icon-text sw-color right">
+							SW
+							<div class="icon-arrow">^</div>
+						</div>
+					</div>
+					<div class="icon no-menu" data-key="sw-up">
+						<div class="icon-text sw-color up">
+							SW
+							<div class="icon-arrow">^</div>
+						</div>
+					</div>
+					<div class="icon no-menu" data-key="graveyard" title="Graveyard Ledge">
+						<div class="icon-image graveyard">
+							<div class="wide-icon-item icon-count">
+								1
+							</div>
+						</div>
+					</div>
+					<div class="icon no-menu" data-key="bombchest" title="Requires a bomb">
+						<div class="icon-image bombchest">
+							<div class="icon-count">
+								1
+							</div>
+						</div>
+					</div>
+					<div class="icon no-menu" data-key="bomb" data-amount="unlimited" title="Sells Bombs">
+						<div class="icon-image bomb"></div>
+					</div>
+					<div class="icon no-menu" data-key="bunnychest" data-amount="unlimited" title="Accessible as bunny">
+						<div class="icon-image bunnychest">
+							<div class="icon-count">
+								1
+							</div>
+						</div>
+					</div>
+					<div class="icon og-sephs-only" data-key="1" data-amount="unlimited">
 						<div class="icon-text number-color">
 							1
 						</div>
 					</div>
-					<div class="icon" data-key="2" data-amount="unlimited">
+					<div class="icon og-sephs-only" data-key="2" data-amount="unlimited">
 						<div class="icon-text number-color">
 							2
 						</div>
 					</div>
-					<div class="icon" data-key="3" data-amount="unlimited">
+					<div class="icon og-sephs-only" data-key="3" data-amount="unlimited">
 						<div class="icon-text number-color">
 							3
 						</div>
 					</div>
-					<div class="icon" data-key="4" data-amount="unlimited">
+					<div class="icon og-sephs-only" data-key="4" data-amount="unlimited">
 						<div class="icon-text number-color">
 							4
 						</div>
 					</div>
-					<div class="icon" data-key="5" data-amount="unlimited">
+					<div class="icon og-sephs-only" data-key="5" data-amount="unlimited">
 						<div class="icon-text number-color">
 							5
 						</div>

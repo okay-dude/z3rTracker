@@ -11,12 +11,13 @@ $(function() {
 	const zoomer = new Zoomer();
 	const mover = new Mover();
 	const resizer = new Resizer();
+	const settings = new Settings();
 	
 	const menuEl = $('.menu-container')[0];
 	
 	for (const trackerEl of $('.map-tracker')) {
 	  trackerEl.appendChild(menuEl.cloneNode(true));
-	  const tracker = new MapTracker(trackerEl, zoomer);
+	  const tracker = new MapTracker(trackerEl, zoomer, settings);
 	  const id = trackerEl.id;
 	  configurable[id] = tracker;
 	}
@@ -34,7 +35,7 @@ $(function() {
 	
 	menuEl.remove();
 	
-	const settings = new Settings();
+
 	const oneMap = new OneMap(settings);
 	const textTracker = new TextTracker(settings);
 	const autoTracker = new AutoTracker(settings, textTracker);

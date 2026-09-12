@@ -312,6 +312,7 @@ body {
 
 .icon {
   display: flex;
+  position: relative;
   width: 50px;
   height: 50px;
   cursor: pointer;
@@ -417,7 +418,7 @@ body {
 }
 
 .icon-arrow {
-  font-size: 15px;
+  font-size: 13px;
   line-height: 6px;
   text-align: center;
   position: absolute;
@@ -468,7 +469,7 @@ body {
 }
 .icon-image.up .icon-arrow {
   top: -7px;
-  left: 2px;
+  left: 0px;
 }
 .mid > .icon-arrow:nth-child(1) {
   left: 0px;
@@ -489,8 +490,8 @@ body {
   left: 1px;
 }
 .icon-image.mid > .icon-arrow:nth-child(2) {
-  right: -1px;
-  top: 2px;
+  right: 2px;
+  top: -2px;
 }
 
 .map-container {
@@ -506,6 +507,9 @@ body {
   display: none;
 }
 .new-icons .og-sephs-only {
+  display: none;
+}
+.location-menu .no-menu {
   display: none;
 }
 
@@ -549,6 +553,27 @@ body {
   height: 16px;
   margin: 1px 0 0 4px;
 }
+.icon-count {
+  position: absolute;
+  padding: 0 1px;
+  top: -3px;
+  right: 4px;
+  font-size: 10px;
+  background-color: #000;
+  color: #FFF;
+  border-radius: 2px;
+}
+.wide-text-item.icon-count, .wide-icon-item.icon-count {
+  right: -1px;
+}
+.location-menu .wide-text-item.icon-count {
+  top: 8px;
+  right: 10px;
+}
+.location-menu .wide-icon-item.icon-count {
+  top: 8px;
+  right: 10px;
+}
 .icon-image.lamp {
   background-image: url(../icons/lamp.png);
 }
@@ -573,7 +598,7 @@ body {
 .icon-image.multi-chest {
   background-image: url(../icons/multichest.png);
 }
-.icon-image.small-chest {
+.icon-image.small-chest, .icon-image.chest1, .icon-image.chest2, .icon-image.chest5 {
   background-image: url(../icons/smallchest.png);
 }
 .icon-image.mimic {
@@ -581,12 +606,6 @@ body {
 }
 .icon-image.rescue {
   background-image: url(../icons/rescue.png);
-}
-.icon-image.descent {
-  background-image: url(../icons/descent.png);
-}
-.icon-image.ascent {
-  background-image: url(../icons/ascent.png);
 }
 .icon-image.spiral {
   background-image: url(../icons/spiral.png);
@@ -603,8 +622,72 @@ body {
 .icon-image.paradox {
   background-image: url(../icons/paradox.png);
 }
-.icon-image.spectacle {
-  background-image: url(../icons/spectacle.png);
+.icon-image.beetle {
+  background-image: url(../icons/beetle.png);
+}
+.icon-image.blind {
+  background-image: url(../icons/blind.png);
+}
+.icon-image.graveyard {
+  background-image: url(../icons/graveyard.png);
+  background-color: #FFF;
+  border: 1px solid rgb(0, 168, 0);
+  width: 16px;
+}
+.icon-image.bombchest {
+  background-image: url(../icons/bombchest.png);
+}
+.icon-image.bunnychest {
+  background-image: url(../icons/bunnychest.png);
+}
+.icon-image.floodgate {
+  background-image: url(../icons/floodgate.png);
+}
+.icon-image.crappendant {
+  background-image: url(../icons/crappendant.png);
+  background-color: #FFF;
+  width: 16px;
+  box-sizing: content-box;
+  border: 2px solid rgb(0, 0, 0);
+}
+.icon-image.bluecrystal {
+  background-image: url(../icons/bluecrystal.png);
+  background-color: #FFF;
+  width: 16px;
+  box-sizing: content-box;
+  border: 2px solid rgb(0, 0, 0);
+}
+.icon-image.greenpendant {
+  background-image: url(../icons/greenpendant.png);
+  background-color: #FFF;
+  width: 16px;
+  box-sizing: content-box;
+  border: 2px solid rgb(0, 0, 0);
+}
+.icon-image.redcrystal {
+  background-color: #FFF;
+  width: 16px;
+  border: 2px solid rgb(0, 0, 0);
+  box-sizing: content-box;
+  background-image: url(../icons/redcrystal.png);
+}
+.icon-image.hype {
+  background-color: #FFF;
+  border: 1px solid rgb(0, 168, 0);
+  width: 16px;
+  background-image: url(../icons/hype.png);
+}
+.icon-image.moldorm {
+  background-image: url(../icons/minimoldorm.png);
+}
+.icon-image.sanc {
+  background-image: url(../icons/sanc.png);
+}
+.icon-image.skullpot {
+  background-image: url(../icons/skullpot.png);
+}
+.icon-image.upgrade {
+  background-image: url(../icons/upgrade.png);
 }
 
 .e-color {
@@ -649,6 +732,9 @@ body {
 }
 .ag-color {
   color: rgb(188, 242, 217);
+}
+.shitwoods-color {
+  color: rgb(255, 0, 29);
 }
 .lib-color {
   color: rgb(0, 184, 0);
