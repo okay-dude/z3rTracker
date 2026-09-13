@@ -10,11 +10,20 @@
 		<link rel="stylesheet" type="text/css" href="css/style.css">
 		
 		<script src="js/settings.js"></script>
+		<script src="js/default-config.js"></script>
+		<script src="js/persist.js"></script>
 		<script src="js/config.js"></script>
 		<script src="js/block.js"></script>
 		<script src="js/one-map.js"></script>
+		<script src="js/locations.js"></script>
+		<script src="js/checks.js"></script>
 		<script src="js/text-tracker.js"></script>
+		<script src="js/icon-bounds.js"></script>
+		<script src="js/visit-marks.js"></script>
 		<script src="js/map-tracker.js"></script>
+		<script src="js/coop.js"></script>
+		<script src="js/tooltip.js"></script>
+		<script src="js/connectors.js"></script>
 		<script src="js/mover.js"></script>
 		<script src="js/resizer.js"></script>
 		<script src="js/zoomer.js"></script>
@@ -24,49 +33,157 @@
 	</head>
 
 	<body>
+		<div id="end-race" class="end-race coop-hidden">
+			<button id="end-race-button" class="end-race-button">End race</button>
+		</div>
+		<div id="end-race-overlay" class="coop-overlay coop-hidden">
+			<div class="coop-backdrop"></div>
+			<div class="coop-modal end-race-modal">
+				<div class="coop-modal-title">End the race?</div>
+				<div class="coop-intro">This clears the board and takes you back to the settings screen. The board is kept one step back, so it can be brought back from there if you change your mind. If you are in a co-op game you leave it; your partner keeps their board.</div>
+				<div class="coop-foot-buttons end-race-actions">
+					<button id="end-race-yes" class="coop-restart">Yes, end the race</button>
+					<button id="end-race-no" class="coop-done">Keep playing</button>
+				</div>
+			</div>
+		</div>
+		<div id="coop-blocker" class="coop-blocker coop-hidden">
+			<div class="coop-blocker-box">
+				<div class="coop-blocker-title">Lost the connection to the host</div>
+				<div>Your board is frozen so it cannot drift away from the host's. Trade new codes to reconnect, or leave co-op and keep playing on your own with the board as it is.</div>
+				<div class="coop-foot-buttons">
+					<button id="coop-reconnect" class="coop-done">Reconnect</button>
+					<button id="coop-leave" class="coop-restart">Leave co-op</button>
+				</div>
+			</div>
+		</div>
+		<div id="coop-overlay" class="coop-overlay coop-hidden">
+			<div class="coop-backdrop"></div>
+			<div class="coop-modal">
+				<button id="coop-close" class="coop-close" title="Close">&times;</button>
+				<div class="coop-modal-title">Co-op with a partner</div>
+				<div class="coop-intro">Play with one other person over the internet. No server, nothing to install. The <b>host</b> creates the invite: the host's spoiler and visit-marks setting are used for both of you, the host presses OK Dude for both, and the host's board is the master copy that the joiner's board follows every half second. Your layout, panels, icons and auto-tracking stay your own. You trade two short codes in Discord or any chat.</div>
+				<div id="coop-resume-note" class="coop-resume-note coop-hidden"></div>
+				<div id="coop-roles" class="coop-roles">
+					<button id="coop-create">Host a game<span class="coop-sub">I'll create the invite</span></button>
+					<button id="coop-join">Join a host<span class="coop-sub">I have an invite code</span></button>
+				</div>
+				<div id="coop-create-flow" class="coop-flow coop-hidden">
+					<div class="coop-step"><span class="coop-num">1</span> Send this invite code to your partner:</div>
+					<textarea id="coop-offer" class="coop-code" readonly placeholder="generating…"></textarea>
+					<button id="coop-copy-offer" class="coop-copy">Copy invite code</button>
+					<div class="coop-step"><span class="coop-num">2</span> Paste the reply code they send back, then connect:</div>
+					<textarea id="coop-answer-in" class="coop-code" placeholder="paste your partner's reply code here"></textarea>
+					<button id="coop-connect" class="coop-go">Connect</button>
+					<div class="coop-hint">Once connected, load your spoiler and set up as usual and press OK Dude: your partner's board starts with yours. If you already pressed it, they load your board as soon as they connect.</div>
+				</div>
+				<div id="coop-join-flow" class="coop-flow coop-hidden">
+					<div class="coop-step"><span class="coop-num">1</span> Paste the invite code your partner sent you:</div>
+					<textarea id="coop-offer-in" class="coop-code" placeholder="paste your partner's invite code here"></textarea>
+					<button id="coop-make-reply" class="coop-go">Create reply</button>
+					<div id="coop-reply-step" class="coop-step coop-hidden"><span class="coop-num">2</span> Send this reply code back to your partner:</div>
+					<textarea id="coop-answer" class="coop-code coop-hidden" readonly placeholder="reply will appear here"></textarea>
+					<button id="coop-copy-answer" class="coop-copy coop-hidden">Copy reply code</button>
+					<div id="coop-wait" class="coop-step coop-hidden">Waiting for the host to press Connect…</div>
+				</div>
+				<div id="coop-connected-host" class="coop-connected coop-hidden">Partner connected. Your spoiler and visit-marks setting are used for both of you; their layout stays theirs. Press OK Dude when you are ready; if you already have, your partner is loading your board now.</div>
+				<div id="coop-connected-client" class="coop-connected coop-hidden"></div>
+				<div id="coop-error" class="coop-error"></div>
+				<div class="coop-modal-foot">
+					<span id="coop-status-modal" class="coop-status">not connected</span>
+					<span class="coop-foot-buttons">
+						<button id="coop-restart" class="coop-restart">Start over</button>
+						<button id="coop-done" class="coop-done">Done</button>
+					</span>
+				</div>
+				<div class="coop-note">Works on most home networks. If one of you is on mobile data, a strict work network or a VPN, the direct connection may not go through; try another network.</div>
+			</div>
+		</div>
 		<div id="options">
 			<div class="options-title">Settings</div>
-			<div class="file-container">
-				Config: <input id="config-file" type="file" />
+			<div id="coop-lock-banner" class="banner banner-orange coop-hidden"></div>
+			<div id="previous" class="banner banner-blue coop-hidden">
+				<span>Race ended at <span id="previous-ended-at"></span>.</span>
+				<button id="previous-button" class="coop-done">Bring it back</button>
 			</div>
-			<div class="input-wrapper">
-				<input type="checkbox" value="1" id="enable-one-map" /> Use one map (tab or backspace switches between maps)
+			<div id="resume" class="banner banner-orange coop-hidden">
+				<span>Saved session from <span id="resume-saved-at"></span> found. To start fresh, load a config and press OK Dude.</span>
+				<button id="resume-button" class="coop-done">Resume</button>
 			</div>
-			<div class="input-wrapper">
-				<input type="checkbox" value="1" id="enable-drop-down" /> Drop-Downs On/Off
+
+			<div class="settings-section">
+				<div class="settings-label">Config</div>
+				<div class="settings-options settings-stack">
+					<span id="config-summary" class="settings-note">Built-in defaults are loaded.</span>
+					<label class="settings-inline">Import a settings file: <input id="config-file" type="file" accept=".json,application/json" /></label>
+				</div>
 			</div>
-			<div class="input-wrapper">
-				<input type="checkbox" value="1" id="enable-multi" /> Multi On/Off
+			<div class="settings-section">
+				<div class="settings-label">Spoiler</div>
+				<div class="settings-options">
+					<button id="spoiler-open" class="settings-button">Paste or load a spoiler…</button>
+					<span id="spoiler-summary" class="settings-note">No spoiler loaded</span>
+				</div>
 			</div>
-			<div class="input-wrapper">
-				<input type="checkbox" value="1" id="enable-single" /> Single On/Off
+			<div class="settings-section">
+				<div class="settings-label">Layout</div>
+				<div class="settings-options">
+					<label><input type="checkbox" value="1" id="enable-maps" /> Show maps</label>
+					<label><input type="checkbox" value="1" id="enable-one-map" /> One map (Tab or Backspace switches)</label>
+					<label><input type="checkbox" value="1" id="enable-og-sephs" /> Old seph's icons</label>
+				</div>
 			</div>
-			<div class="input-wrapper">
-				<input type="checkbox" value="1" id="enable-visible" /> Visible On/Off
+			<div class="settings-section">
+				<div class="settings-label">Panels</div>
+				<div class="settings-options">
+					<label><input type="checkbox" value="1" id="enable-drop-down" /> Drop-downs</label>
+					<label><input type="checkbox" value="1" id="enable-multi" /> Multi</label>
+					<label><input type="checkbox" value="1" id="enable-single" /> Single</label>
+					<label><input type="checkbox" value="1" id="enable-visible" /> Visible items</label>
+					<label><input type="checkbox" value="1" id="enable-overworld" /> Overworld</label>
+					<label><input type="checkbox" value="1" id="enable-connectors" /> Connectors</label>
+					<label data-tip-title="Checks box" data-tip="A box with four counts of what is still to be found: overworld checks, items in single-item caves, items in multi-item caves and items in dungeons. They add up to every check in the game. The auto-tracker, the text boxes and the chests on the map all lower them, and each count has arrows to change it by hand."><input type="checkbox" value="1" id="enable-checks" /> Checks</label>
+				</div>
 			</div>
-			<div class="input-wrapper">
-				<input type="checkbox" value="1" id="enable-overworld" /> Overworld On/Off
+			<div class="settings-section">
+				<div class="settings-label">Tracking</div>
+				<div class="settings-options">
+					<label data-tip-title="Visit marks" data-tip="Puts an orange box on every icon. Left click an icon to toggle its box off once you have cleared that spot. Shift+click still opens the icon menu to replace an entrance."><input type="checkbox" value="1" id="enable-visit-marks" /> Visit marks</label>
+					<span class="settings-group">
+						<label><input type="checkbox" value="1" id="enable-auto-tracking" /> Auto-tracking</label>
+						<label class="settings-inline">port <input type="text" value="8080" id="auto-tracking-port" /></label>
+					</span>
+				</div>
 			</div>
-			<div class="input-wrapper">
-				<input type="checkbox" value="1" id="enable-connectors" /> Connectors On/Off
-			</div>
-			<div class="input-wrapper">
-				<input type="checkbox" value="1" id="enable-maps" /> Map(s) On/Off
-			</div>
-			<div class="input-wrapper">
-				<input type="checkbox" value="1" id="enable-og-sephs" /> The new icons confuse me, give me old seph's with a few more things
-			</div>
-			<div class="input-wrapper">
-				<input type="checkbox" value="1" id="enable-auto-tracking" /> Auto-Tracking On/Off
-			</div>
-			<div class="input-wrapper">
-				<input type="text" value="8080" id="auto-tracking-port" /> Auto-Tracking Port
-			</div>
-			<div class="input-wrapper">
-				<textarea id="spoiler"></textarea>
+			<div class="settings-section">
+				<div class="settings-label">Co-op</div>
+				<div class="settings-options coop-launch">
+					<button id="coop-open" class="settings-button">Play co-op with a partner…</button>
+					<span id="coop-status-inline" class="coop-status">not connected</span>
+				</div>
 			</div>
 			<div class="button-container">
 				<button id="load-button">OK Dude</button>
+			</div>
+
+			<div id="spoiler-overlay" class="coop-overlay coop-hidden">
+				<div class="coop-backdrop"></div>
+				<div class="coop-modal spoiler-modal">
+					<button id="spoiler-close" class="coop-close" title="Close">&times;</button>
+					<div class="coop-modal-title">Spoiler log</div>
+					<div class="coop-intro">Paste the spoiler, or choose the file: an alttpr.com spoiler (Veetorp's randomizer, crosskeys included; the JSON you download from the seed page) or a Door Randomizer spoiler (the text log). Shuffled entrances and dungeon prizes are placed on the maps when you press OK Dude; a seed without entrance shuffle still gets its prizes.</div>
+					<div class="spoiler-file">
+						<input id="spoiler-file" type="file" accept=".txt,.json,.log,text/plain,application/json" />
+					</div>
+					<textarea id="spoiler" placeholder="paste the spoiler text here"></textarea>
+					<div class="coop-foot-buttons spoiler-actions">
+						<span id="spoiler-modal-summary" class="settings-note"></span>
+						<span class="coop-foot-buttons">
+							<button id="spoiler-clear" class="coop-restart">Clear</button>
+							<button id="spoiler-done" class="coop-done">Done</button>
+						</span>
+					</div>
+				</div>
 			</div>
 		</div>
 		<div id="tracker">
@@ -135,8 +252,8 @@
 				<div class="text-location blue" data-chest="31" data-chesttype="visible">bombos tab</div>
 				<div class="text-location blue" data-chest="30" data-chesttype="visible">ether tab</div>
 				<div class="text-location blue" data-chest="62" data-chesttype="visible">ped</div>
-				<div class="text-location blue" data-chesttype="visible">desert torch</div>
-				<div class="text-location blue" data-chesttype="visible">gt torch</div>
+				<div class="text-location blue" data-chest="73" data-chesttype="visible">desert torch</div>
+				<div class="text-location blue" data-chest="74" data-chesttype="visible">gt torch</div>
 				<div class="resizer"></div>
 			</div>
 			<div id="overworld" class="location-container drag-container resizer-container">
@@ -157,6 +274,11 @@
 			</div>
 			<div id="connectors" class="location-container drag-container resizer-container">
 				<div class="text-title drag">Connectors</div>
+				<div class="resizer"></div>
+			</div>
+			<div id="checks" class="location-container drag-container resizer-container">
+				<div class="text-title drag">Checks left <span id="checks-total" class="checks-total"></span></div>
+				<div id="checks-grid" class="checks-grid"></div>
 				<div class="resizer"></div>
 			</div>
 			
@@ -748,8 +870,18 @@
 				</div>
 			</div>
 			
-			<div class="save">Save</div>
 		</div>
+		<div id="menu-wrap" class="menu-wrap coop-hidden">
+			<button id="menu-button" class="menu-button">&#9776; Menu<span id="menu-dot" class="menu-dot coop-hidden"></span></button>
+			<div id="menu-panel" class="menu-panel coop-hidden">
+				<button id="connector-lines" class="toolbar-button" data-tip-title="Connector lines" data-tip="Draws coloured lines joining the sides of every connector cave in the Connectors box, so you can see which entrances belong to the same cave. Each cave gets its own colour, taken from its marker. Or just hover a connector in the Connectors box to preview only that one. Both maps have to be on screen, so it is off in one-map mode.">Connector lines: off</button>
+				<button id="update-defaults" class="toolbar-button" data-tip-title="Update defaults" data-tip="Saves your current layout (panel positions and sizes, map zoom), the settings you ticked and the map definition as the defaults this tracker starts with. Do it once you have the screen arranged the way you like, so every new race opens exactly like this. Your current race, its marks and the spoiler are not part of it.">Update defaults</button>
+				<button id="export-settings" class="toolbar-button save" data-tip-title="Export settings" data-tip="Downloads those same defaults as a file (z3rTracker-settings.json). Keep it as a backup, move it to another computer, or send it to a co-op partner so their tracker matches yours. Load it back with &quot;Import a settings file&quot; on the settings screen.">Export settings</button>
+				<div class="menu-sep"></div>
+				<div id="coop-live" class="coop-live">Co-op: off</div>
+			</div>
+		</div>
+		<div id="toast" class="toast coop-hidden"></div>
 		<div id="autotrackingstatus">&nbsp;</div>
 	</body>
 </html>

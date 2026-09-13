@@ -1,95 +1,104 @@
 'use strict';
 
+// The text boxes: one per location, coloured by hand or by the check record.
+// A box that stands for checks (data-chest) is gray once they are all
+// collected and pink while some are, whatever it was clicked to; the colours
+// clicked by hand (yellow: seen, pink: started, green: item in hand) are a
+// note kept underneath. Clicking a box to gray collects its checks and
+// clicking it back to blue uncollects them, so the box, the Checks box and
+// the chests on the map always agree.
 class TextTracker {
-	
-	#textElState = new Map();
-	#textElIds = new Map();
-	
-	#saha = [12, 25];
-	#hs = [21, 22];
-	
+
+	#notes = new Map();      // box -> colour chosen by hand (gray only for a box without checks)
+	#names = new Map();      // box -> the checks it stands for
+
 	#items = {};
-	#chests = {};
-	
+
 	#settings = null;
-	
-	constructor(settings) {
+	#checks = null;
+
+	constructor(settings, checks) {
 		this.#settings = settings;
-		for (const location of $('.text-location')) {
-			const id = $(location).data('chest');
-			if (id) {
-				this.#textElIds.set(parseInt(id), location);
-				this.#textElState.set(location, 'blue');
+		this.#checks = checks;
+		for (const box of $('.text-location')) {
+			const id = $(box).data('chest');
+			const names = id ? checks.forChest(id) : [];
+			if (id && !names.length) {
+				console.error('text box has no checks: data-chest=' + id, box);
 			}
+			this.#names.set(box, names);
+			this.#notes.set(box, 'blue');
 		}
-		
-		$('.text-location').on('click', e => {
-			const jEl = $(e.target);
-			const state = this.#textElState.get(e.target) || 'blue';
-			const type = jEl.data('chesttype');
-			
-			if (state === 'blue' || state === 'green') {
-				if (type === 'visible') {
-					this.#textElState.set(e.target, 'yellow');
-				} else if (type === 'multi') {
-					this.#textElState.set(e.target, 'pink');
-				} else {
-					this.#textElState.set(e.target, 'gray');
-				}
-			}
-			if (state === 'yellow' || state === 'pink') {
-				this.#textElState.set(e.target, 'gray');
-			}
-			if (state === 'gray') {
-				this.#textElState.set(e.target, 'blue');
-			}
-			
-			jEl.removeClass(state);
-			jEl.addClass(this.#textElState.get(e.target));
-		});
-		
+
+		$('.text-location').on('click', e => this.#click(e.currentTarget));
+		checks.onChange(() => this.#renderAll());
+
 		$('#load-button').on('click', () => {
 		  this.loadSettings();
 		});
 	}
-	
-	#getStuff(id) {
-		const el = this.#textElIds.get(id);
-		if (!el) {
-			return [null, null, null];
+
+	// the colour a box shows: its checks decide gray and pink, the note the rest
+	#shown(box) {
+		const names = this.#names.get(box) || [];
+		if (names.length) {
+			const done = this.#checks.collectedCount(names);
+			if (done === names.length) {
+				return 'gray';
+			}
+			if (done > 0) {
+				return 'pink';
+			}
 		}
-		const state = this.#textElState.get(el);
-		const jEl = $(el);
-		
-		return [el, state, jEl];
+		return this.#notes.get(box) || 'blue';
 	}
-	
-	#chestUnion(id, group) {
-		const [el, state, jEl] = this.#getStuff(id);
-		if (!el) {
-			return;
-		}
-		if (group.every(chestId => this.#chests[chestId])) {
-			jEl.removeClass(state);
-			jEl.addClass('gray');
-			this.#textElState.set(el, 'gray');
-		} else if (group.some(chestId => this.#chests[chestId])) {
-			jEl.removeClass(state);
-			jEl.addClass('pink');
-			this.#textElState.set(el, 'pink');
+
+	#render(box) {
+		$(box).removeClass('blue green yellow pink gray').addClass(this.#shown(box));
+	}
+
+	#renderAll() {
+		for (const box of this.#names.keys()) {
+			this.#render(box);
 		}
 	}
-	
-	#updateItem(id) {
-		const [el, state, jEl] = this.#getStuff(id);
-		
-		if (state !== 'gray' && (this.#items[id] === true || this.#items[id] > 0)) {
-			jEl.removeClass(state);
-			jEl.addClass('green');
-			this.#textElState.set(el, 'green');
+
+	// the click cycle: blue -> (yellow for a visible item, pink for a multi cave) -> gray -> blue
+	#click(box) {
+		const names = this.#names.get(box) || [];
+		const type = $(box).data('chesttype');
+		const shown = this.#shown(box);
+		let next;
+		if (shown === 'gray') {
+			next = 'blue';
+		} else if (shown === 'yellow' || shown === 'pink') {
+			next = 'gray';
+		} else if (type === 'visible') {
+			next = 'yellow';
+		} else if (type === 'multi') {
+			next = 'pink';
+		} else {
+			next = 'gray';
 		}
+		if (names.length && (next === 'gray' || next === 'blue')) {
+			this.#notes.set(box, 'blue');
+			this.#checks.collectAll(names, next === 'gray');
+		} else {
+			this.#notes.set(box, next);
+		}
+		this.#render(box);
 	}
-	
+
+	#boxFor(id) {
+		for (const box of this.#names.keys()) {
+			if (parseInt($(box).data('chest'), 10) === id) {
+				return box;
+			}
+		}
+		return null;
+	}
+
+	// an item in hand turns the box of the check it unlocks green
 	setItem(item, value) {
 		let id;
 		switch(item) {
@@ -113,34 +122,79 @@ class TextTracker {
 				return;
 			}
 		}
-		
+
 		this.#items[id] = value;
-		this.#updateItem(id);
-	};
-	
-	setLocation(id_) {
-		const visited = this.#chests[id_] = !this.#chests[id_];
-		const id = parseInt(id_);
-		const saha = [12, 25];
-		const hs = [21, 22];
-		
-		if (saha.indexOf(id) >= 0) {
-			this.#chestUnion(70, saha);
-		} else if (hs.indexOf(id) >= 0) {
-			this.#chestUnion(71, hs);
-		} else {
-			const [el, state, jEl] = this.#getStuff(id);
-			if (jEl && state !== 'gray') {
-				jEl.removeClass(state);
-				jEl.addClass('gray');
-				this.#textElState.set(el, 'gray');
-			}
+		const box = this.#boxFor(id);
+		if (box && (value === true || value > 0) && this.#shown(box) !== 'gray') {
+			this.#notes.set(box, 'green');
+			this.#render(box);
 		}
 	};
-	
+
+	#keyOf(el) {
+		const container = el.closest('.location-container');
+		return (container ? container.id : '') + '/' + $(el).text().trim();
+	}
+
+	// the colours chosen by hand; what the checks decide lives in the check record
+	save() {
+		const notes = {};
+		for (const box of this.#names.keys()) {
+			const note = this.#notes.get(box);
+			if (note && note !== 'blue') {
+				notes[this.#keyOf(box)] = note;
+			}
+		}
+		return notes;
+	}
+
+	// a backup from before the check record kept gray boxes here: those checks are collected
+	load(data, config) {
+		const legacy = !(config && config.checks);
+		for (const box of this.#names.keys()) {
+			const colour = data[this.#keyOf(box)];
+			const names = this.#names.get(box);
+			if (colour === 'gray' && names.length) {
+				this.#notes.set(box, 'blue');
+				if (legacy) {
+					this.#checks.collectAll(names, true);
+				}
+			} else {
+				this.#notes.set(box, colour || 'blue');
+			}
+		}
+		this.#renderAll();
+	}
+
+	// [key, note] for every box, blue included (co-op sync; the checks themselves are synced from the check record)
+	allColors() {
+		const out = [];
+		for (const box of this.#names.keys()) {
+			out.push([this.#keyOf(box), this.#notes.get(box) || 'blue']);
+		}
+		return out;
+	}
+
+	setColor(key, colour) {
+		for (const box of this.#names.keys()) {
+			if (this.#keyOf(box) !== key) {
+				continue;
+			}
+			const names = this.#names.get(box);
+			if (colour === 'gray' && names.length) {
+				this.#notes.set(box, 'blue');
+				this.#checks.collectAll(names, true);
+			} else {
+				this.#notes.set(box, colour || 'blue');
+			}
+			this.#render(box);
+			return;
+		}
+	}
+
 	loadSettings() {
 	  const settings = this.#settings.getSettings();
-	  
+
 	  $('#drop-down').css('display', !!settings.dropDown ? '' : 'none');
 	  $('#multi-chest').css('display', !!settings.multi ? '' : 'none');
 	  $('#single-chest').css('display', !!settings.single ? '' : 'none');
@@ -148,5 +202,5 @@ class TextTracker {
 	  $('#overworld').css('display', !!settings.overworld ? '' : 'none');
 	  $('#connectors').css('display', !!settings.connectors ? '' : 'none');
 	}
-	
+
 }

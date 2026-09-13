@@ -10,7 +10,7 @@ class Menu {
 	#zoomer = null;
 	#toRemove = null;
 
-	constructor(el, onChoose, removeIcon, zoomer) {
+	constructor(el, onChoose, removeIcon, zoomer, onToggleVisit) {
 		this.#el = el;
 		this.#zoomer = zoomer;
 		this.#tracker = el.closest('.map-tracker');
@@ -21,6 +21,13 @@ class Menu {
 			}
 			if (this.#tracker !== target.closest('.map-tracker')) {
 				return;
+			}
+			if (!this.#open && !e.shiftKey && !e.ctrlKey) {
+				const visitIcon = target.closest('.icon.placed.visit');
+				if (visitIcon) {
+					onToggleVisit(visitIcon);
+					return;
+				}
 			}
 			if (!this.#open) {
 				$('.find-item').css('display', 'none');

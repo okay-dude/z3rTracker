@@ -1275,7 +1275,8 @@
     "useMaps": 1,
     "autoTracking": 1,
     "autoTrackingPort": "8080",
-    "spoiler": ""
+    "spoiler": "",
+    "checks": 1
   },
   "mover": {
     "dark-world-container": {
