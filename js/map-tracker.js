@@ -35,6 +35,7 @@ class MapTracker {
 				this.#checks.collect(icon.dataset.check, true);
 			} else {
 				this.removeIcon(icon);
+				this.#countRemovedChest(icon);
 			}
 		});
 
@@ -110,6 +111,20 @@ class MapTracker {
 			}
 		}
 		this.#applyCheck(icon);
+	}
+
+	// a numbered chest (1, 2 or 5 items) taken off the map by hand stands for
+	// that many checks done in a cave the tracker has no record for: without
+	// auto-tracking the count is lowered by that many (a 1 is a single-item
+	// cave, a 2 or 5 a multi-item cave); with auto-tracking on the game reports
+	// those chests itself, so the count is left alone
+	#countRemovedChest(icon) {
+		const match = /^chest([125])$/.exec(String($(icon).data('key')));
+		if (!match || this.#settings.getSettings().autoTracking) {
+			return;
+		}
+		const items = parseInt(match[1], 10);
+		this.#checks.bump(items === 1 ? 'single' : 'multi', -items);
 	}
 
 	#applyCheck(icon) {

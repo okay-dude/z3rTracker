@@ -42,7 +42,7 @@ Auto tracking:
 
 Auto tracking sees every check in the game, dungeons included. When you pick something up the text box for it is marked off and the Checks box goes down by one. Obviously if you do not pick up an item (i.e from catfish), it will not mark it off automatically.
 
-The Checks box shows how many checks are left in five groups: overworld, single item caves, multi item caves, drop downs and dungeons. They add up to all 216. Each number has arrows if you need to fix it by hand. The chests the map starts with each stand on a check: the chest disappears when that check is done, and right clicking a chest marks it done yourself.
+The Checks box shows how many checks are left in five groups: overworld, single item caves, multi item caves, drop downs and dungeons. They add up to all 216. Each number has arrows if you need to fix it by hand. The chests the map starts with each stand on a check: the chest disappears when that check is done, and right clicking a chest marks it done yourself. A numbered chest (1, 2 or 5) you put down elsewhere and later right click off the map lowers the count by that many when auto tracking is off. With auto tracking on it does not, since the game reports those chests itself.
 
 ------
 
