@@ -1,13 +1,14 @@
 'use strict';
 
 // The one record of what is done. Every item check of the game (LOCATIONS)
-// is either collected or not, and the four columns of the Checks box are
-// counted from that record: overworld, single-item caves, multi-item caves and
-// dungeons, plus a by-hand adjustment per column for what the tracker cannot
-// see. The auto-tracker collects checks from the save file, a text box shows
-// its checks and collects them when clicked, a chest icon on the map shows its
-// check and collects it when right-clicked. They all read and write this one
-// record, so the counts, the boxes and the map cannot disagree.
+// is either collected or not, and the five columns of the Checks box are
+// counted from that record: overworld, single-item caves, multi-item caves,
+// drop-downs and dungeons, plus a by-hand adjustment per column for what the
+// tracker cannot see. The auto-tracker collects checks from the save file, a
+// text box shows its checks and collects them when clicked, a chest icon on
+// the map shows its check and collects it when right-clicked. They all read
+// and write this one record, so the counts, the boxes and the map cannot
+// disagree.
 
 const CHECK_COLUMNS = [
 	{ id: 'ow', label: 'OW', title: 'Overworld', tip: 'Items taken out on the overworld map, or given by someone standing on it: the tablets, the ledges and islands, the pedestal, the dig spots, the hobo, the merchants, the dwarf and the purple chest, plus the sanctuary heart.' },
@@ -215,7 +216,7 @@ class Checks {
 }
 Checks.SPOT_RADIUS = 8;
 
-// The Checks box on the tracker screen: the four counts with their arrows.
+// The Checks box on the tracker screen: the five counts with their arrows.
 class CheckPanel {
 	#checks = null;
 	#settings = null;

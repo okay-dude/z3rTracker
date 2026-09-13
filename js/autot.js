@@ -40,7 +40,9 @@ class AutoTracker {
     const settings = this.#settings.getSettings();
 	
 	port = parseInt(settings.autoTrackingPort);
-	if (port > 0 && settings.autoTracking) {
+	// OK Dude can be pressed again (co-op presses it for a joiner): a live or
+	// pending connection is kept, never toggled off from here
+	if (port > 0 && settings.autoTracking && autotrackSocket === null && autotrackReconnectTimer === null) {
 	  autotrackConnect("ws://localhost:" + port);
 	}
   }

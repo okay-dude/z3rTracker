@@ -244,7 +244,9 @@ class MapTracker {
 			const prize = !!entrance && entrance.some(e => e.indexOf('Prize') >= 0);
 			if (!entrance || (!prize && !shuffled) || (prize && !this.#spoiler)) {
 				const icon = $(this.#el).find(`.menu-container .icon[data-key='${key}']`)[0];
-				this.addIcon(icon, x, y, false, state);
+				if (icon) {
+					this.addIcon(icon, x, y, false, state);
+				}
 			} else if (this.#spoiler) {
 				let iconKey;
 				if (entrance.some(e => e.indexOf('Prize') >= 0)) {
@@ -258,8 +260,11 @@ class MapTracker {
 				}
 
 				if (iconKey) {
+					// an entrance the definition maps to no icon ("x") shows nothing
 					const icon = $(this.#el).find(`.menu-container .icon[data-key='${iconKey}']`)[0];
-					this.addIcon(icon, x, y, false, state);
+					if (icon) {
+						this.addIcon(icon, x, y, false, state);
+					}
 				}
 			}
 		}

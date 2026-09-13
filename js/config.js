@@ -10,6 +10,7 @@ class Config {
 	#defaultsSavedAt = null;
 	#openListeners = [];
 	#ending = false;
+	#watching = false;       // backup watchers set up by the first OK Dude
 	#toastTimer = null;
 
 	constructor(configurable) {
@@ -34,6 +35,12 @@ class Config {
 		$('#end-race-yes').on('click', () => this.endRace());
 		$('#previous-button').on('click', () => this.bringBackPrevious());
 		$('#load-button').on('click', () => {
+			// OK Dude can be pressed again (co-op presses it for a joiner); the
+			// previous-race slot and the watchers below are set up once
+			if (this.#watching) {
+				return;
+			}
+			this.#watching = true;
 			if (!this.#resumed) {
 				Persist.keepPrevious();
 			}

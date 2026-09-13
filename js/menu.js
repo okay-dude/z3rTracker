@@ -143,7 +143,7 @@ class Menu {
 	highlight(icon) {
 		const key = $(icon).data('key');
 		const icons = [];
-		for (const icon of $(`.map-container .icon.placed[data-key=${key}]`)) {
+		for (const icon of $(`.map-container .icon.placed[data-key='${key}']`)) {
 			const jq = $(icon);
 			const x = parseInt(jq.css('left'));
 			const y = parseInt(jq.css('top'));

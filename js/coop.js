@@ -21,6 +21,7 @@ const COOP_ICE = [
 const COOP_TICK_MS = 500;     // host -> joiner snapshot period
 const COOP_STALL_MS = 3000;   // joiner: no snapshot for this long means something is wrong
 const COOP_CHUNK = 24000;     // larger messages are split (a single message is capped by the browser)
+const COOP_MAX_CHUNKS = 4096; // more parts than this is not a message of ours
 
 class Coop {
 	#configurable;
@@ -229,6 +230,7 @@ class Coop {
 		clearTimeout(this.#stallTimer);
 		this.#pendingSeq = 0;
 		this.#lastIntentSeq = 0;
+		this.#chunks = new Map();
 	}
 
 	static pack(desc) {
@@ -316,12 +318,18 @@ class Coop {
 	// the joiner's own map definition, layout and panels stay as they are; the
 	// host's board arrives in the snapshot cell by cell
 	#onStart(msg) {
+		const previous = this.#hostSetup ? this.#hostSetup.settings : null;
 		this.#hostSetup = Object.assign({}, msg, { started: true });
 		this.#mirrorSettings(msg.settings);
-		// press OK Dude on the joiner's behalf; the button is locked for the user
-		const button = $('#load-button');
-		button.prop('disabled', false);
-		button[0].click();
+		// press OK Dude on the joiner's behalf; the button is locked for the user.
+		// A host that comes back sends start again: a board that is already up
+		// under the same shared settings is brought level by the snapshot below
+		// instead of being rebuilt
+		if (!this.#loaded || !Coop.sameShared(previous, msg.settings)) {
+			const button = $('#load-button');
+			button.prop('disabled', false);
+			button[0].click();
+		}
 		this.#clientStarted = true;
 		this.#pendingSeq = 0;
 		this.#applySnapshot(msg.snapshot.cells);
@@ -511,13 +519,22 @@ class Coop {
 			return;
 		}
 		if (msg.type === 'chunk') {
-			const entry = this.#chunks.get(msg.id) || { parts: new Array(msg.n), got: 0 };
-			if (entry.parts[msg.i] === undefined) {
-				entry.parts[msg.i] = msg.part;
+			// a garbled chunk is dropped: its count and index size the parts array
+			const n = msg.n;
+			const i = msg.i;
+			if (typeof msg.id !== 'string' || typeof msg.part !== 'string' || !Number.isInteger(n) || n < 1 || n > COOP_MAX_CHUNKS || !Number.isInteger(i) || i < 0 || i >= n) {
+				return;
+			}
+			const entry = this.#chunks.get(msg.id) || { parts: new Array(n), got: 0 };
+			if (entry.parts.length !== n) {
+				return;
+			}
+			if (entry.parts[i] === undefined) {
+				entry.parts[i] = msg.part;
 				entry.got++;
 			}
 			this.#chunks.set(msg.id, entry);
-			if (entry.got < msg.n) {
+			if (entry.got < n) {
 				return;
 			}
 			this.#chunks.delete(msg.id);
@@ -552,6 +569,11 @@ class Coop {
 			out[key] = value;
 		}
 		return out;
+	}
+
+	// the shared settings of two setup / start messages
+	static sameShared(a, b) {
+		return !!a && !!b && !!a.visitMarks === !!b.visitMarks && (a.spoilerText || '') === (b.spoilerText || '');
 	}
 
 	static equal(a, b) {
