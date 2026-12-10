@@ -47,6 +47,7 @@ class Settings {
 		useMaps: 1,
 		ogSephs: 0,
 		autoTracking: 0,
+		autoTrackingHost: 'localhost',
 		autoTrackingPort: 8080,
 		visitMarks: 0,
 		spoiler: '',
@@ -93,6 +94,7 @@ class Settings {
 			ogSephs: $('#enable-og-sephs').is(':checked') ? 1 : 0,
 			useMaps: $('#enable-maps').is(':checked') ? 1 : 0,
 			autoTracking: $('#enable-auto-tracking').is(':checked') ? 1 : 0,
+			autoTrackingHost: ($('#auto-tracking-host').val() || '').trim() || 'localhost',
 			autoTrackingPort: $('#auto-tracking-port').val(),
 			visitMarks: $('#enable-visit-marks').is(':checked') ? 1 : 0,
 			spoiler: this.parseSpoiler($('#spoiler').val() || ''),
@@ -255,6 +257,7 @@ class Settings {
 		$('#enable-maps').prop('checked', !!this.#settings.useMaps);
 		$('#enable-og-sephs').prop('checked', !!this.#settings.ogSephs);
 		$('#enable-auto-tracking').prop('checked', !!this.#settings.autoTracking);
+		$('#auto-tracking-host').val(this.#settings.autoTrackingHost || 'localhost');
 		$('#auto-tracking-port').val(this.#settings.autoTrackingPort);
 		$('#enable-visit-marks').prop('checked', !!this.#settings.visitMarks);
 		if (typeof config.spoilerText === 'string') {

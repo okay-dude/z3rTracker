@@ -43,7 +43,7 @@ class AutoTracker {
 	// OK Dude can be pressed again (co-op presses it for a joiner): a live or
 	// pending connection is kept, never toggled off from here
 	if (port > 0 && settings.autoTracking && autotrackSocket === null && autotrackReconnectTimer === null) {
-	  autotrackConnect("ws://localhost:" + port);
+	  autotrackConnect(autotrackUrl(settings.autoTrackingHost, port));
 	}
   }
   
@@ -51,6 +51,24 @@ class AutoTracker {
 
 function autotrackStartTimer() {
     autotrackTimer = setTimeout(autotrackReadMem, autotrackRefreshInterval);
+}
+
+// The host box takes a name or IP address (localhost, 192.168.1.50, snes.lan).
+// A pasted ws:// address or a host:port is also accepted; a port typed there
+// wins over the port box. IPv6 addresses go in square brackets.
+function autotrackUrl(host, port) {
+    host = String(host || '').trim().replace(/^wss?:\/\//i, '').replace(/\/.*$/, '');
+    if (host === '') {
+        host = 'localhost';
+    }
+    const withPort = host.match(/^(\[[^\]]+\]|[^:]+):(\d+)$/);
+    if (withPort) {
+        return 'ws://' + withPort[1] + ':' + withPort[2];
+    }
+    if (host.includes(':') && !host.startsWith('[')) {
+        host = '[' + host + ']'; // bare IPv6 address
+    }
+    return 'ws://' + host + ':' + port;
 }
 
 function autotrackSetStatus(text) {

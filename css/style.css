@@ -154,13 +154,17 @@ body {
 .settings-inline {
   color: #bbb;
 }
-#auto-tracking-port {
+#auto-tracking-port,
+#auto-tracking-host {
   width: 64px;
   padding: 3px 6px;
   background-color: #1e1e1e;
   color: #eee;
   border: 1px solid #555;
   border-radius: 4px;
+}
+#auto-tracking-host {
+  width: 130px;
 }
 .settings-button {
   padding: 7px 12px;
