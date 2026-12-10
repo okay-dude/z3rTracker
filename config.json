@@ -1274,6 +1274,7 @@
     "ogSephs": 0,
     "useMaps": 1,
     "autoTracking": 1,
+    "autoTrackingHost": "localhost",
     "autoTrackingPort": "8080",
     "spoiler": "",
     "checks": 1
